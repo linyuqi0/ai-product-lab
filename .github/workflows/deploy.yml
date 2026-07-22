@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Build all sub-projects
+        run: |
+          PROJECTS="portal prompt-box prd-generator ai-toolkit research-agent userstory-agent roadmap-agent sql-agent analysis-agent"
+          mkdir -p gh-pages-output
+          for project in $PROJECTS; do
+            echo "=== Building $project ==="
+            cd "$GITHUB_WORKSPACE/$project"
+            pnpm install --no-frozen-lockfile
+            pnpm build
+            cp -r out/* "$GITHUB_WORKSPACE/gh-pages-output/$project/"
+            cd "$GITHUB_WORKSPACE"
+          done
+
+      - name: Create root index page
+        run: |
+          cat > gh-pages-output/index.html << 'HTMLEOF'
+          <!DOCTYPE html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="UTF-8">
+            <meta http-equiv="refresh" content="0; url=./portal/">
+            <title>AI Product Ecosystem</title>
+          </head>
+          <body>
+            <p>Redirecting to <a href="./portal/">portal</a>...</p>
+          </body>
+          </html>
+          HTMLEOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./gh-pages-output
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

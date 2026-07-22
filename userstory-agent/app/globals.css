@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eef4f0;
+  --bg-elev: #fffdfb;
+  --fg: #0c1f1a;
+  --muted: #5c7268;
+  --border: #d2e3da;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --high: #be123c;
+  --high-soft: #ffe4e6;
+  --med: #b45309;
+  --med-soft: #fef3c7;
+  --low: #1d4ed8;
+  --low-soft: #dbeafe;
+}
+
+.dark {
+  --bg: #07120f;
+  --bg-elev: #0f1f1a;
+  --fg: #e8f5ee;
+  --muted: #8aa89b;
+  --border: #1a2e26;
+  --accent: #2dd4bf;
+  --accent-soft: #134e4a;
+  --high: #fb7185;
+  --high-soft: #4c0519;
+  --med: #fbbf24;
+  --med-soft: #451a03;
+  --low: #60a5fa;
+  --low-soft: #172554;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(15, 118, 110, 0.10), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(45, 212, 191, 0.06), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* subtle paper grain via repeating gradient */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.012) 2px,
+    rgba(0, 0, 0, 0.012) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.dark body::before {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.018) 2px,
+    rgba(255, 255, 255, 0.018) 3px
+  );
+  mix-blend-mode: screen;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  background-clip: padding-box;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

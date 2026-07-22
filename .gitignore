@@ -1,0 +1,25 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/out/
+**/.next/
+
+# Misc
+.DS_Store
+*.pem
+**/.env*
+**/npm-debug.log*
+**/pnpm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Trae specs (internal planning)
+.trae/
+
+# pnpm store
+.pnpm-store/
